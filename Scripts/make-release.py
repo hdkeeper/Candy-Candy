@@ -7,6 +7,7 @@ from zipfile import ZipFile, ZIP_DEFLATED, ZIP_LZMA
 
 root_dir = realpath(join(dirname(__file__), '..'))
 sub_dir = join(root_dir, '2-Russian')
+font_dir = join(sub_dir, 'Fonts')
 
 def get_ep(file_name: str):
     m = re.search(r'(\d+)', file_name)
@@ -37,5 +38,9 @@ zip_file_name = 'Candy-Candy TV %s.zip' % zip_eps(episodes)
 
 with ZipFile(zip_file_name, 'w', compression=ZIP_LZMA, compresslevel=9) as zf:
     zf.write(join(root_dir, 'README.txt'), 'README.txt')
+    zf.mkdir('Fonts')
+    for name in listdir(font_dir):
+        if isfile(join(font_dir, name)):
+            zf.write(join(font_dir, name), join('Fonts', name))
     for name in file_names:
         zf.write(join(sub_dir, name), name)
